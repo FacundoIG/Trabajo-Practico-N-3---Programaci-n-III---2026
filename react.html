@@ -43,7 +43,6 @@
 
 const { useState } = React;
 
-
 function Formulario({ agregarPersona }) {
 
     const [formulario, setFormulario] = useState({
@@ -167,7 +166,6 @@ function Formulario({ agregarPersona }) {
 
 }
 
-
 function Tabla({ personas, eliminarPersona }){
 
     return(
@@ -246,7 +244,6 @@ function Tabla({ personas, eliminarPersona }){
 
 }
 
-
 function App(){
 
     const [personas, setPersonas] = useState([]);
@@ -298,7 +295,5 @@ const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(<App />);
 
 </script>
-
 </body>
-
 </html>
