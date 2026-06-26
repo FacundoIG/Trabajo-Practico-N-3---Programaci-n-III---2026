@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1 - Flexbox</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Ejercicio 1 - Flexbox</h1>
+
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="personas.html">Ejercicio 2</a>
+            <a href="react.html">Ejercicio 3</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <h2>Lista de Productos</h2>
+
+        <p>Los siguietnes productos se ordenaran alfabéticamente.</p>
+
+        <br>
+
+        <button id="ordenar">Ordenar alfabéticamente</button>
+
+        <br><br>
+
+        <div id="contenedor" class="contenedor"></div>
+
+    </main>
+
+    <script>
+
+        const productos = [
+            "Notebook",
+            "Mouse",
+            "Teclado",
+            "Monitor",
+            "Auriculares",
+            "Celular",
+            "Microfono",
+            "Webcam",
+            "Parlantes",
+            "Cargador",
+            "Router",
+        ];
+
+        const contenedor = document.getElementById("contenedor");
+
+        function mostrarProductos(lista) {
+
+            contenedor.innerHTML = "";
+
+            lista.forEach(function(producto) {
+
+                const tarjeta = document.createElement("div");
+
+                tarjeta.className = "tarjeta";
+
+                tarjeta.innerHTML = `
+                    <h3>${producto}</h3>
+                `;
+
+                contenedor.appendChild(tarjeta);
+
+            });
+
+        }
+
+        mostrarProductos(productos);
+
+        document.getElementById("ordenar").addEventListener("click", function () {
+
+            productos.sort();
+
+            mostrarProductos(productos);
+
+        });
+
+    </script>
+
+</body>
+
+</html>
