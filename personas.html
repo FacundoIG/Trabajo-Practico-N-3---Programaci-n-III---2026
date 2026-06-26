@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2 - Personas</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<header>
+
+    <h1>Ejercicio 2 - Personas</h1>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="flexbox.html">Ejercicio 1</a>
+        <a href="react.html">Ejercicio 3</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <h2>Registro de Personas</h2>
+
+    <form id="formulario">
+
+        <input type="text" id="nombre" placeholder="Nombre" required>
+
+        <input type="text" id="apellido" placeholder="Apellido" required>
+
+        <input type="number" id="edad" placeholder="Edad" required>
+
+        <input type="number" id="altura" placeholder="Altura (m)" step="0.01" required>
+
+        <input type="number" id="peso" placeholder="Peso (kg)" step="0.1" required>
+
+        <button type="submit">
+            Agregar Persona
+        </button>
+
+    </form>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Edad</th>
+                <th>Altura</th>
+                <th>Peso</th>
+                <th>IMC</th>
+                <th>Acción</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="tablaPersonas">
+
+        </tbody>
+
+    </table>
+
+</main>
+
+<script>
+
+const formulario = document.getElementById("formulario");
+const tabla = document.getElementById("tablaPersonas");
+
+formulario.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    let nombre = document.getElementById("nombre").value;
+    let apellido = document.getElementById("apellido").value;
+    let edad = document.getElementById("edad").value;
+    let altura = parseFloat(document.getElementById("altura").value);
+    let peso = parseFloat(document.getElementById("peso").value);
+
+    let imc = (peso / (altura * altura)).toFixed(2);
+
+    let fila = document.createElement("tr");
+
+    fila.innerHTML = `
+        <td>${nombre}</td>
+        <td>${apellido}</td>
+        <td>${edad}</td>
+        <td>${altura}</td>
+        <td>${peso}</td>
+        <td>${imc}</td>
+        <td><button class="eliminar">Eliminar</button></td>
+    `;
+
+    tabla.appendChild(fila);
+
+    formulario.reset();
+
+});
+
+tabla.addEventListener("click", function(event){
+
+    if(event.target.classList.contains("eliminar")){
+
+        event.target.parentElement.parentElement.remove();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
